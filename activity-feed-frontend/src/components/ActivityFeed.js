@@ -95,38 +95,58 @@ function ActivityFeed() {
     };
 
     return (
-        <div style={{ maxWidth: 600, margin: "0 auto" }}>
-            <h2>Activity Feed</h2>
+        <div className="container mt-4">
+            <div className="card shadow-sm">
+                <div className="card-body">
 
-            <button onClick={handleAddActivity}>
-                Add Activity
-            </button>
-
-            {activities.length === 0 && !loading && (
-                <p>No activities found.</p>
-            )}
-
-            <ul>
-                {activities.map((activity, index) => {
-                    const isLast = index === activities.length - 1;
-                    return (
-                        <li
-                            key={activity._id}
-                            ref={isLast ? lastItemRef : null}
-                            style={{
-                                opacity: activity.optimistic ? 0.6 : 1
-                            }}
+                    <div className="d-flex justify-content-between align-items-center mb-3">
+                        <h4 className="mb-0">Activity Feed</h4>
+                        <button
+                            className="btn btn-primary"
+                            onClick={handleAddActivity}
                         >
-                            <strong>{activity.actorName}</strong> —{" "}
-                            {activity.type}
-                            {activity.optimistic && " (saving...)"}
-                        </li>
-                    );
-                })}
-            </ul>
+                            Add Activity
+                        </button>
+                    </div>
 
-            {loading && <p>Loading...</p>}
+                    {activities.length === 0 && !loading && (
+                        <div className="alert alert-secondary">
+                            No activities found
+                        </div>
+                    )}
+
+                    <ul className="list-group">
+                        {activities.map((activity, index) => {
+                            const isLast = index === activities.length - 1;
+
+                            return (
+                                <li
+                                    key={activity._id}
+                                    ref={isLast ? lastItemRef : null}
+                                    className={`list-group-item d-flex justify-content-between ${activity.optimistic ? "opacity-50" : ""
+                                        }`}
+                                >
+                                    <span>
+                                        <strong>{activity.actorName}</strong> — {activity.type}
+                                    </span>
+                                    <small className="text-muted">
+                                        {new Date(activity.createdAt).toLocaleString()}
+                                    </small>
+                                </li>
+                            );
+                        })}
+                    </ul>
+
+                    {loading && (
+                        <div className="text-center mt-3">
+                            <div className="spinner-border" />
+                        </div>
+                    )}
+
+                </div>
+            </div>
         </div>
+
     );
 }
 
